@@ -1,0 +1,2351 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>MainWindow</class>
+  <widget class="QMainWindow" name="MainWindow">
+    <property name="windowTitle">
+      <string>RAYAN | Araç Servis ve Bakım Yönetimi</string>
+    </property>
+    <property name="minimumSize">
+      <size>
+        <width>1080</width>
+        <height>650</height>
+      </size>
+    </property>
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1360</width>
+        <height>740</height>
+      </rect>
+    </property>
+    <widget class="QWidget" name="centralWidget">
+      <layout class="QHBoxLayout" name="mainLayout">
+        <property name="leftMargin">
+          <number>0</number>
+        </property>
+        <property name="topMargin">
+          <number>0</number>
+        </property>
+        <property name="rightMargin">
+          <number>0</number>
+        </property>
+        <property name="bottomMargin">
+          <number>0</number>
+        </property>
+        <property name="spacing">
+          <number>0</number>
+        </property>
+        <item>
+          <widget class="QWidget" name="sidebar">
+            <property name="minimumSize">
+              <size>
+                <width>228</width>
+                <height>0</height>
+              </size>
+            </property>
+            <property name="maximumSize">
+              <size>
+                <width>228</width>
+                <height>16777215</height>
+              </size>
+            </property>
+            <layout class="QVBoxLayout" name="sidebarLayout">
+              <property name="leftMargin">
+                <number>18</number>
+              </property>
+              <property name="topMargin">
+                <number>26</number>
+              </property>
+              <property name="rightMargin">
+                <number>18</number>
+              </property>
+              <property name="bottomMargin">
+                <number>18</number>
+              </property>
+              <property name="spacing">
+                <number>10</number>
+              </property>
+              <item>
+                <widget class="QWidget" name="brandBox">
+                  <layout class="QVBoxLayout" name="brandLayout">
+                    <property name="leftMargin">
+                      <number>4</number>
+                    </property>
+                    <property name="topMargin">
+                      <number>8</number>
+                    </property>
+                    <property name="rightMargin">
+                      <number>4</number>
+                    </property>
+                    <property name="bottomMargin">
+                      <number>12</number>
+                    </property>
+                    <property name="spacing">
+                      <number>2</number>
+                    </property>
+                    <item>
+                      <widget class="QLabel" name="lblBrand">
+                        <property name="text">
+                          <string>RAYAN</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QLabel" name="lblBrandSub">
+                        <property name="text">
+                          <string>AUTO SERVICE</string>
+                        </property>
+                      </widget>
+                    </item>
+                  </layout>
+                </widget>
+              </item>
+              <item>
+                <widget class="QFrame" name="sidebarLine">
+                  <property name="frameShape">
+                    <enum>QFrame::HLine</enum>
+                  </property>
+                  <property name="frameShadow">
+                    <enum>QFrame::Plain</enum>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QPushButton" name="btnDashboard">
+                  <property name="text">
+                    <string>Genel Bakış</string>
+                  </property>
+                  <property name="minimumSize">
+                    <size>
+                      <width>0</width>
+                      <height>42</height>
+                    </size>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QPushButton" name="btnCustomers">
+                  <property name="text">
+                    <string>Müşteriler</string>
+                  </property>
+                  <property name="minimumSize">
+                    <size>
+                      <width>0</width>
+                      <height>42</height>
+                    </size>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QPushButton" name="btnVehicles">
+                  <property name="text">
+                    <string>Araçlar</string>
+                  </property>
+                  <property name="minimumSize">
+                    <size>
+                      <width>0</width>
+                      <height>42</height>
+                    </size>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QPushButton" name="btnMaintenance">
+                  <property name="text">
+                    <string>Servis ve Bakım</string>
+                  </property>
+                  <property name="minimumSize">
+                    <size>
+                      <width>0</width>
+                      <height>42</height>
+                    </size>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QPushButton" name="btnReports">
+                  <property name="text">
+                    <string>Raporlar</string>
+                  </property>
+                  <property name="minimumSize">
+                    <size>
+                      <width>0</width>
+                      <height>42</height>
+                    </size>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QWidget" name="sidebarSpacer" />
+              </item>
+              <item>
+                <widget class="QPushButton" name="btnLogout">
+                  <property name="text">
+                    <string>Oturumu Kapat</string>
+                  </property>
+                  <property name="minimumSize">
+                    <size>
+                      <width>0</width>
+                      <height>42</height>
+                    </size>
+                  </property>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+        </item>
+        <item>
+          <widget class="QWidget" name="contentArea">
+            <layout class="QVBoxLayout" name="contentLayout">
+              <property name="leftMargin">
+                <number>22</number>
+              </property>
+              <property name="topMargin">
+                <number>18</number>
+              </property>
+              <property name="rightMargin">
+                <number>22</number>
+              </property>
+              <property name="bottomMargin">
+                <number>18</number>
+              </property>
+              <property name="spacing">
+                <number>14</number>
+              </property>
+              <item>
+                <widget class="QWidget" name="topBar">
+                  <layout class="QHBoxLayout" name="topBarLayout">
+                    <property name="leftMargin">
+                      <number>0</number>
+                    </property>
+                    <property name="topMargin">
+                      <number>0</number>
+                    </property>
+                    <property name="rightMargin">
+                      <number>0</number>
+                    </property>
+                    <property name="bottomMargin">
+                      <number>0</number>
+                    </property>
+                    <property name="spacing">
+                      <number>10</number>
+                    </property>
+                    <item>
+                      <widget class="QLabel" name="lblPageTitle">
+                        <property name="text">
+                          <string>Genel Bakış</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QWidget" name="topSpacer" />
+                    </item>
+                    <item>
+                      <widget class="QLabel" name="lblUser">
+                        <property name="text">
+                          <string>Yönetici  •  RAYAN</string>
+                        </property>
+                      </widget>
+                    </item>
+                  </layout>
+                </widget>
+              </item>
+              <item>
+                <widget class="QStackedWidget" name="stackPages">
+                  <widget class="QWidget" name="pageDashboard">
+                    <layout class="QVBoxLayout" name="pageDashboardLayout">
+                      <property name="leftMargin">
+                        <number>22</number>
+                      </property>
+                      <property name="topMargin">
+                        <number>18</number>
+                      </property>
+                      <property name="rightMargin">
+                        <number>22</number>
+                      </property>
+                      <property name="bottomMargin">
+                        <number>18</number>
+                      </property>
+                      <property name="spacing">
+                        <number>12</number>
+                      </property>
+                      <item>
+                        <widget class="QLabel" name="pageDashboardTitle">
+                          <property name="text">
+                            <string>Servis Merkezi</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QLabel" name="lblHero">
+                          <property name="text">
+                            <string>RAYAN AUTO SERVICE  |  Güvenilir bakım, kusursuz takip</string>
+                          </property>
+                          <property name="minimumSize">
+                            <size>
+                              <width>0</width>
+                              <height>0</height>
+                            </size>
+                          </property>
+                          <property name="alignment">
+                            <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QWidget" name="dashboardCards">
+                          <layout class="QHBoxLayout" name="dashboardCardsLayout">
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="spacing">
+                              <number>10</number>
+                            </property>
+                            <item>
+                              <widget class="QFrame" name="lblTotalCustomersCard">
+                                <layout class="QVBoxLayout" name="lblTotalCustomersCardLayout">
+                                  <property name="leftMargin">
+                                    <number>16</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>12</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>16</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>12</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>5</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="lblTotalCustomersCaption">
+                                      <property name="text">
+                                        <string>Toplam Müşteri</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QLabel" name="lblTotalCustomers">
+                                      <property name="text">
+                                        <string>0</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QFrame" name="lblTotalVehiclesCard">
+                                <layout class="QVBoxLayout" name="lblTotalVehiclesCardLayout">
+                                  <property name="leftMargin">
+                                    <number>16</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>12</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>16</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>12</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>5</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="lblTotalVehiclesCaption">
+                                      <property name="text">
+                                        <string>Toplam Araç</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QLabel" name="lblTotalVehicles">
+                                      <property name="text">
+                                        <string>0</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QFrame" name="lblTotalMaintenanceCard">
+                                <layout class="QVBoxLayout" name="lblTotalMaintenanceCardLayout">
+                                  <property name="leftMargin">
+                                    <number>16</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>12</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>16</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>12</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>5</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="lblTotalMaintenanceCaption">
+                                      <property name="text">
+                                        <string>Servis Kaydı</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QLabel" name="lblTotalMaintenance">
+                                      <property name="text">
+                                        <string>0</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QFrame" name="lblMonthlyRevenueCard">
+                                <layout class="QVBoxLayout" name="lblMonthlyRevenueCardLayout">
+                                  <property name="leftMargin">
+                                    <number>16</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>12</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>16</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>12</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>5</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="lblMonthlyRevenueCaption">
+                                      <property name="text">
+                                        <string>Aylık Gelir</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QLabel" name="lblMonthlyRevenue">
+                                      <property name="text">
+                                        <string>0</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QLabel" name="lblUpcomingTitle">
+                          <property name="text">
+                            <string>Yaklaşan Bakımlar</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QTableWidget" name="tblUpcoming">
+                          <property name="rowCount">
+                            <number>0</number>
+                          </property>
+                          <property name="columnCount">
+                            <number>0</number>
+                          </property>
+                          <property name="alternatingRowColors">
+                            <bool>true</bool>
+                          </property>
+                          <property name="selectionBehavior">
+                            <enum>QAbstractItemView::SelectRows</enum>
+                          </property>
+                          <property name="selectionMode">
+                            <enum>QAbstractItemView::SingleSelection</enum>
+                          </property>
+                          <property name="editTriggers">
+                            <enum>QAbstractItemView::NoEditTriggers</enum>
+                          </property>
+                          <property name="showGrid">
+                            <bool>false</bool>
+                          </property>
+                          <property name="minimumSize">
+                            <size>
+                              <width>0</width>
+                              <height>160</height>
+                            </size>
+                          </property>
+                          <property name="maximumHeight">
+                            <number>150</number>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QLabel" name="lblRecentTitle">
+                          <property name="text">
+                            <string>Son Servis İşlemleri</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QTableWidget" name="tblRecent">
+                          <property name="rowCount">
+                            <number>0</number>
+                          </property>
+                          <property name="columnCount">
+                            <number>0</number>
+                          </property>
+                          <property name="alternatingRowColors">
+                            <bool>true</bool>
+                          </property>
+                          <property name="selectionBehavior">
+                            <enum>QAbstractItemView::SelectRows</enum>
+                          </property>
+                          <property name="selectionMode">
+                            <enum>QAbstractItemView::SingleSelection</enum>
+                          </property>
+                          <property name="editTriggers">
+                            <enum>QAbstractItemView::NoEditTriggers</enum>
+                          </property>
+                          <property name="showGrid">
+                            <bool>false</bool>
+                          </property>
+                          <property name="minimumSize">
+                            <size>
+                              <width>0</width>
+                              <height>160</height>
+                            </size>
+                          </property>
+                          <property name="maximumHeight">
+                            <number>150</number>
+                          </property>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                  <widget class="QWidget" name="pageCustomers">
+                    <layout class="QVBoxLayout" name="pageCustomersLayout">
+                      <property name="leftMargin">
+                        <number>22</number>
+                      </property>
+                      <property name="topMargin">
+                        <number>18</number>
+                      </property>
+                      <property name="rightMargin">
+                        <number>22</number>
+                      </property>
+                      <property name="bottomMargin">
+                        <number>18</number>
+                      </property>
+                      <property name="spacing">
+                        <number>12</number>
+                      </property>
+                      <item>
+                        <widget class="QLabel" name="pageCustomersTitle">
+                          <property name="text">
+                            <string>Müşteri Yönetimi</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QWidget" name="customerSearchRow">
+                          <layout class="QHBoxLayout" name="customerSearchLayout">
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="spacing">
+                              <number>8</number>
+                            </property>
+                            <item>
+                              <widget class="QLineEdit" name="txtCustomerSearch">
+                                <property name="placeholderText">
+                                  <string>Ad, telefon veya e-posta ile ara</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>38</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnCustomerSearch">
+                                <property name="text">
+                                  <string>Ara</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>42</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnImportCustomers">
+                                <property name="text">
+                                  <string>Excel İçe Aktar</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>42</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnExportCustomers">
+                                <property name="text">
+                                  <string>Excele Aktar</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>42</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnPrintCustomers">
+                                <property name="text">
+                                  <string>Yazdır</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>42</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QWidget" name="customerBody">
+                          <layout class="QHBoxLayout" name="customerBodyLayout">
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="spacing">
+                              <number>12</number>
+                            </property>
+                            <item>
+                              <widget class="QFrame" name="customerForm">
+                                <layout class="QVBoxLayout" name="customerFormLayout">
+                                  <property name="leftMargin">
+                                    <number>14</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>14</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>14</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>14</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>8</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="lblCustomerForm">
+                                      <property name="text">
+                                        <string>Müşteri Bilgileri</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="txtCustomerNameRow">
+                                      <layout class="QVBoxLayout" name="txtCustomerNameRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="txtCustomerNameLabel">
+                                            <property name="text">
+                                              <string>Ad Soyad</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QLineEdit" name="txtCustomerName">
+                                            <property name="placeholderText">
+                                              <string>Ad Soyad giriniz</string>
+                                            </property>
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="txtCustomerPhoneRow">
+                                      <layout class="QVBoxLayout" name="txtCustomerPhoneRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="txtCustomerPhoneLabel">
+                                            <property name="text">
+                                              <string>Telefon</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QLineEdit" name="txtCustomerPhone">
+                                            <property name="placeholderText">
+                                              <string>Telefon giriniz</string>
+                                            </property>
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="txtCustomerEmailRow">
+                                      <layout class="QVBoxLayout" name="txtCustomerEmailRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="txtCustomerEmailLabel">
+                                            <property name="text">
+                                              <string>E-posta</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QLineEdit" name="txtCustomerEmail">
+                                            <property name="placeholderText">
+                                              <string>E-posta giriniz</string>
+                                            </property>
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="txtCustomerAddressRow">
+                                      <layout class="QVBoxLayout" name="txtCustomerAddressRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="txtCustomerAddressLabel">
+                                            <property name="text">
+                                              <string>Adres</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QLineEdit" name="txtCustomerAddress">
+                                            <property name="placeholderText">
+                                              <string>Adres giriniz</string>
+                                            </property>
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QPushButton" name="btnSaveCustomer">
+                                      <property name="text">
+                                        <string>Kaydet</string>
+                                      </property>
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>42</height>
+                                        </size>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QPushButton" name="btnUpdateCustomer">
+                                      <property name="text">
+                                        <string>Güncelle</string>
+                                      </property>
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>42</height>
+                                        </size>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QPushButton" name="btnDeleteCustomer">
+                                      <property name="text">
+                                        <string>Sil</string>
+                                      </property>
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>42</height>
+                                        </size>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QPushButton" name="btnClearCustomer">
+                                      <property name="text">
+                                        <string>Temizle</string>
+                                      </property>
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>42</height>
+                                        </size>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QWidget" name="customerTableBox">
+                                <layout class="QVBoxLayout" name="customerTableLayout">
+                                  <property name="leftMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>4</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="lblCustomerList">
+                                      <property name="text">
+                                        <string>Kayıtlı Müşteriler</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QTableWidget" name="tblCustomers">
+                                      <property name="rowCount">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="columnCount">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="alternatingRowColors">
+                                        <bool>true</bool>
+                                      </property>
+                                      <property name="selectionBehavior">
+                                        <enum>QAbstractItemView::SelectRows</enum>
+                                      </property>
+                                      <property name="selectionMode">
+                                        <enum>QAbstractItemView::SingleSelection</enum>
+                                      </property>
+                                      <property name="editTriggers">
+                                        <enum>QAbstractItemView::NoEditTriggers</enum>
+                                      </property>
+                                      <property name="showGrid">
+                                        <bool>false</bool>
+                                      </property>
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>160</height>
+                                        </size>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                  <widget class="QWidget" name="pageVehicles">
+                    <layout class="QVBoxLayout" name="pageVehiclesLayout">
+                      <property name="leftMargin">
+                        <number>22</number>
+                      </property>
+                      <property name="topMargin">
+                        <number>18</number>
+                      </property>
+                      <property name="rightMargin">
+                        <number>22</number>
+                      </property>
+                      <property name="bottomMargin">
+                        <number>18</number>
+                      </property>
+                      <property name="spacing">
+                        <number>12</number>
+                      </property>
+                      <item>
+                        <widget class="QLabel" name="pageVehiclesTitle">
+                          <property name="text">
+                            <string>Araç Yönetimi</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QWidget" name="vehicleSearchRow">
+                          <layout class="QHBoxLayout" name="vehicleSearchLayout">
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="spacing">
+                              <number>8</number>
+                            </property>
+                            <item>
+                              <widget class="QLineEdit" name="txtVehicleSearch">
+                                <property name="placeholderText">
+                                  <string>Plaka, marka, model veya müşteri ara</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>38</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnVehicleSearch">
+                                <property name="text">
+                                  <string>Ara</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>42</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnExportVehicles">
+                                <property name="text">
+                                  <string>Excele Aktar</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>42</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnPrintVehicles">
+                                <property name="text">
+                                  <string>Yazdır</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>42</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QWidget" name="vehicleBody">
+                          <layout class="QHBoxLayout" name="vehicleBodyLayout">
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="spacing">
+                              <number>12</number>
+                            </property>
+                            <item>
+                              <widget class="QFrame" name="vehicleForm">
+                                <layout class="QVBoxLayout" name="vehicleFormLayout">
+                                  <property name="leftMargin">
+                                    <number>14</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>14</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>14</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>14</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>8</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="lblVehicleForm">
+                                      <property name="text">
+                                        <string>Araç Bilgileri</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="cmbVehicleCustomerRow">
+                                      <layout class="QVBoxLayout" name="cmbVehicleCustomerRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="cmbVehicleCustomerLabel">
+                                            <property name="text">
+                                              <string>Araç Sahibi</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QComboBox" name="cmbVehicleCustomer">
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="txtVehiclePlateRow">
+                                      <layout class="QVBoxLayout" name="txtVehiclePlateRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="txtVehiclePlateLabel">
+                                            <property name="text">
+                                              <string>Plaka</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QLineEdit" name="txtVehiclePlate">
+                                            <property name="placeholderText">
+                                              <string>Plaka giriniz</string>
+                                            </property>
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="txtVehicleBrandRow">
+                                      <layout class="QVBoxLayout" name="txtVehicleBrandRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="txtVehicleBrandLabel">
+                                            <property name="text">
+                                              <string>Marka</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QLineEdit" name="txtVehicleBrand">
+                                            <property name="placeholderText">
+                                              <string>Marka giriniz</string>
+                                            </property>
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="txtVehicleModelRow">
+                                      <layout class="QVBoxLayout" name="txtVehicleModelRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="txtVehicleModelLabel">
+                                            <property name="text">
+                                              <string>Model</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QLineEdit" name="txtVehicleModel">
+                                            <property name="placeholderText">
+                                              <string>Model giriniz</string>
+                                            </property>
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="txtVehicleChassisRow">
+                                      <layout class="QVBoxLayout" name="txtVehicleChassisRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="txtVehicleChassisLabel">
+                                            <property name="text">
+                                              <string>Şasi Numarası</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QLineEdit" name="txtVehicleChassis">
+                                            <property name="placeholderText">
+                                              <string>Şasi Numarası giriniz</string>
+                                            </property>
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="spnVehicleYearRow">
+                                      <layout class="QVBoxLayout" name="spnVehicleYearRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="spnVehicleYearLabel">
+                                            <property name="text">
+                                              <string>Model Yılı</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QSpinBox" name="spnVehicleYear">
+                                            <property name="minimum">
+                                              <number>1990</number>
+                                            </property>
+                                            <property name="maximum">
+                                              <number>2050</number>
+                                            </property>
+                                            <property name="value">
+                                              <number>2020</number>
+                                            </property>
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QPushButton" name="btnSaveVehicle">
+                                      <property name="text">
+                                        <string>Kaydet</string>
+                                      </property>
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>42</height>
+                                        </size>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QPushButton" name="btnUpdateVehicle">
+                                      <property name="text">
+                                        <string>Güncelle</string>
+                                      </property>
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>42</height>
+                                        </size>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QPushButton" name="btnDeleteVehicle">
+                                      <property name="text">
+                                        <string>Sil</string>
+                                      </property>
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>42</height>
+                                        </size>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QPushButton" name="btnClearVehicle">
+                                      <property name="text">
+                                        <string>Temizle</string>
+                                      </property>
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>42</height>
+                                        </size>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QWidget" name="vehicleTableBox">
+                                <layout class="QVBoxLayout" name="vehicleTableLayout">
+                                  <property name="leftMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>4</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="lblVehicleList">
+                                      <property name="text">
+                                        <string>Kayıtlı Araçlar</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QTableWidget" name="tblVehicles">
+                                      <property name="rowCount">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="columnCount">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="alternatingRowColors">
+                                        <bool>true</bool>
+                                      </property>
+                                      <property name="selectionBehavior">
+                                        <enum>QAbstractItemView::SelectRows</enum>
+                                      </property>
+                                      <property name="selectionMode">
+                                        <enum>QAbstractItemView::SingleSelection</enum>
+                                      </property>
+                                      <property name="editTriggers">
+                                        <enum>QAbstractItemView::NoEditTriggers</enum>
+                                      </property>
+                                      <property name="showGrid">
+                                        <bool>false</bool>
+                                      </property>
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>160</height>
+                                        </size>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                  <widget class="QWidget" name="pageMaintenance">
+                    <layout class="QVBoxLayout" name="pageMaintenanceLayout">
+                      <property name="leftMargin">
+                        <number>22</number>
+                      </property>
+                      <property name="topMargin">
+                        <number>18</number>
+                      </property>
+                      <property name="rightMargin">
+                        <number>22</number>
+                      </property>
+                      <property name="bottomMargin">
+                        <number>18</number>
+                      </property>
+                      <property name="spacing">
+                        <number>12</number>
+                      </property>
+                      <item>
+                        <widget class="QLabel" name="pageMaintenanceTitle">
+                          <property name="text">
+                            <string>Servis ve Bakım İşlemleri</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QWidget" name="maintenanceSearchRow">
+                          <layout class="QHBoxLayout" name="maintenanceSearchLayout">
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="spacing">
+                              <number>8</number>
+                            </property>
+                            <item>
+                              <widget class="QLineEdit" name="txtMaintenanceSearch">
+                                <property name="placeholderText">
+                                  <string>Plaka, işlem açıklaması veya durum ara</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>38</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnMaintenanceSearch">
+                                <property name="text">
+                                  <string>Ara</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>42</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnExportMaintenance">
+                                <property name="text">
+                                  <string>Excele Aktar</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>42</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnPrintMaintenance">
+                                <property name="text">
+                                  <string>Yazdır</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>42</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QWidget" name="maintenanceBody">
+                          <layout class="QHBoxLayout" name="maintenanceBodyLayout">
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="spacing">
+                              <number>12</number>
+                            </property>
+                            <item>
+                              <widget class="QFrame" name="maintenanceForm">
+                                <layout class="QVBoxLayout" name="maintenanceFormLayout">
+                                  <property name="leftMargin">
+                                    <number>14</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>14</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>14</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>14</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>7</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="lblMaintenanceForm">
+                                      <property name="text">
+                                        <string>Servis Kaydı</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="cmbMaintenanceVehicleRow">
+                                      <layout class="QVBoxLayout" name="cmbMaintenanceVehicleRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="cmbMaintenanceVehicleLabel">
+                                            <property name="text">
+                                              <string>Araç</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QComboBox" name="cmbMaintenanceVehicle">
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="dateMaintenanceRow">
+                                      <layout class="QVBoxLayout" name="dateMaintenanceRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="dateMaintenanceLabel">
+                                            <property name="text">
+                                              <string>İşlem Tarihi</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QDateEdit" name="dateMaintenance">
+                                            <property name="calendarPopup">
+                                              <bool>true</bool>
+                                            </property>
+                                            <property name="displayFormat">
+                                              <string>dd.MM.yyyy</string>
+                                            </property>
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="txtMaintenanceDescriptionRow">
+                                      <layout class="QVBoxLayout" name="txtMaintenanceDescriptionRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="txtMaintenanceDescriptionLabel">
+                                            <property name="text">
+                                              <string>İşlem Açıklaması</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QLineEdit" name="txtMaintenanceDescription">
+                                            <property name="placeholderText">
+                                              <string>Yapılan işlemi yazınız</string>
+                                            </property>
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="txtMaintenancePartsRow">
+                                      <layout class="QVBoxLayout" name="txtMaintenancePartsRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="txtMaintenancePartsLabel">
+                                            <property name="text">
+                                              <string>Değişen Parçalar</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QLineEdit" name="txtMaintenanceParts">
+                                            <property name="placeholderText">
+                                              <string>Değişen parçaları yazınız</string>
+                                            </property>
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="spnPartsCostRow">
+                                      <layout class="QVBoxLayout" name="spnPartsCostRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="spnPartsCostLabel">
+                                            <property name="text">
+                                              <string>Parça Ücreti</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QDoubleSpinBox" name="spnPartsCost">
+                                            <property name="maximum">
+                                              <double>10000000.00</double>
+                                            </property>
+                                            <property name="decimals">
+                                              <number>2</number>
+                                            </property>
+                                            <property name="suffix">
+                                              <string> ₺</string>
+                                            </property>
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="spnLaborCostRow">
+                                      <layout class="QVBoxLayout" name="spnLaborCostRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="spnLaborCostLabel">
+                                            <property name="text">
+                                              <string>İşçilik Ücreti</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QDoubleSpinBox" name="spnLaborCost">
+                                            <property name="maximum">
+                                              <double>10000000.00</double>
+                                            </property>
+                                            <property name="decimals">
+                                              <number>2</number>
+                                            </property>
+                                            <property name="suffix">
+                                              <string> ₺</string>
+                                            </property>
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="dateNextServiceRow">
+                                      <layout class="QVBoxLayout" name="dateNextServiceRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="dateNextServiceLabel">
+                                            <property name="text">
+                                              <string>Sonraki Bakım Tarihi</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QDateEdit" name="dateNextService">
+                                            <property name="calendarPopup">
+                                              <bool>true</bool>
+                                            </property>
+                                            <property name="displayFormat">
+                                              <string>dd.MM.yyyy</string>
+                                            </property>
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QWidget" name="cmbMaintenanceStatusRow">
+                                      <layout class="QVBoxLayout" name="cmbMaintenanceStatusRowLayout">
+                                        <property name="leftMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="topMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="rightMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="bottomMargin">
+                                          <number>0</number>
+                                        </property>
+                                        <property name="spacing">
+                                          <number>4</number>
+                                        </property>
+                                        <item>
+                                          <widget class="QLabel" name="cmbMaintenanceStatusLabel">
+                                            <property name="text">
+                                              <string>Durum</string>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                        <item>
+                                          <widget class="QComboBox" name="cmbMaintenanceStatus">
+                                            <property name="minimumSize">
+                                              <size>
+                                                <width>0</width>
+                                                <height>38</height>
+                                              </size>
+                                            </property>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QPushButton" name="btnSaveMaintenance">
+                                      <property name="text">
+                                        <string>Kaydet</string>
+                                      </property>
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>42</height>
+                                        </size>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QPushButton" name="btnUpdateMaintenance">
+                                      <property name="text">
+                                        <string>Güncelle</string>
+                                      </property>
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>42</height>
+                                        </size>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QPushButton" name="btnDeleteMaintenance">
+                                      <property name="text">
+                                        <string>Sil</string>
+                                      </property>
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>42</height>
+                                        </size>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QPushButton" name="btnClearMaintenance">
+                                      <property name="text">
+                                        <string>Temizle</string>
+                                      </property>
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>42</height>
+                                        </size>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QWidget" name="maintenanceTableBox">
+                                <layout class="QVBoxLayout" name="maintenanceTableLayout">
+                                  <property name="leftMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="spacing">
+                                    <number>4</number>
+                                  </property>
+                                  <item>
+                                    <widget class="QLabel" name="lblMaintenanceList">
+                                      <property name="text">
+                                        <string>Servis Geçmişi</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QTableWidget" name="tblMaintenance">
+                                      <property name="rowCount">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="columnCount">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="alternatingRowColors">
+                                        <bool>true</bool>
+                                      </property>
+                                      <property name="selectionBehavior">
+                                        <enum>QAbstractItemView::SelectRows</enum>
+                                      </property>
+                                      <property name="selectionMode">
+                                        <enum>QAbstractItemView::SingleSelection</enum>
+                                      </property>
+                                      <property name="editTriggers">
+                                        <enum>QAbstractItemView::NoEditTriggers</enum>
+                                      </property>
+                                      <property name="showGrid">
+                                        <bool>false</bool>
+                                      </property>
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>160</height>
+                                        </size>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                  <widget class="QWidget" name="pageReports">
+                    <layout class="QVBoxLayout" name="pageReportsLayout">
+                      <property name="leftMargin">
+                        <number>22</number>
+                      </property>
+                      <property name="topMargin">
+                        <number>18</number>
+                      </property>
+                      <property name="rightMargin">
+                        <number>22</number>
+                      </property>
+                      <property name="bottomMargin">
+                        <number>18</number>
+                      </property>
+                      <property name="spacing">
+                        <number>12</number>
+                      </property>
+                      <item>
+                        <widget class="QLabel" name="pageReportsTitle">
+                          <property name="text">
+                            <string>Raporlama ve İstatistik</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QWidget" name="reportFilters">
+                          <layout class="QHBoxLayout" name="reportFiltersLayout">
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="spacing">
+                              <number>8</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblReportFrom">
+                                <property name="text">
+                                  <string>Başlangıç</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QDateEdit" name="dateReportFrom">
+                                <property name="calendarPopup">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="displayFormat">
+                                  <string>dd.MM.yyyy</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>38</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="lblReportTo">
+                                <property name="text">
+                                  <string>Bitiş</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QDateEdit" name="dateReportTo">
+                                <property name="calendarPopup">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="displayFormat">
+                                  <string>dd.MM.yyyy</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>38</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="lblReportStatus">
+                                <property name="text">
+                                  <string>Durum</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QComboBox" name="cmbReportStatus">
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>38</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnRefreshReport">
+                                <property name="text">
+                                  <string>Raporu Yenile</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>42</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnExportReport">
+                                <property name="text">
+                                  <string>Excele Aktar</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>42</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPushButton" name="btnPrintReport">
+                                <property name="text">
+                                  <string>Yazdır</string>
+                                </property>
+                                <property name="minimumSize">
+                                  <size>
+                                    <width>0</width>
+                                    <height>42</height>
+                                  </size>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QWidget" name="reportSummary">
+                          <layout class="QHBoxLayout" name="reportSummaryLayout">
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="spacing">
+                              <number>10</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblReportCount">
+                                <property name="text">
+                                  <string>İşlem Sayısı: 0</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="lblReportRevenue">
+                                <property name="text">
+                                  <string>Toplam Gelir: 0,00 ₺</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="lblReportAverage">
+                                <property name="text">
+                                  <string>İşlem Ortalaması: 0,00 ₺</string>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QWidget" name="chartContainer">
+                          <property name="minimumSize">
+                            <size>
+                              <width>0</width>
+                              <height>190</height>
+                            </size>
+                          </property>
+                          <layout class="QVBoxLayout" name="chartLayout">
+                            <property name="leftMargin">
+                              <number>8</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>8</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>8</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>8</number>
+                            </property>
+                            <property name="spacing">
+                              <number>4</number>
+                            </property>
+                          </layout>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QLabel" name="lblReportRecords">
+                          <property name="text">
+                            <string>Rapor Kayıtları</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QTableWidget" name="tblReports">
+                          <property name="rowCount">
+                            <number>0</number>
+                          </property>
+                          <property name="columnCount">
+                            <number>0</number>
+                          </property>
+                          <property name="alternatingRowColors">
+                            <bool>true</bool>
+                          </property>
+                          <property name="selectionBehavior">
+                            <enum>QAbstractItemView::SelectRows</enum>
+                          </property>
+                          <property name="selectionMode">
+                            <enum>QAbstractItemView::SingleSelection</enum>
+                          </property>
+                          <property name="editTriggers">
+                            <enum>QAbstractItemView::NoEditTriggers</enum>
+                          </property>
+                          <property name="showGrid">
+                            <bool>false</bool>
+                          </property>
+                          <property name="minimumSize">
+                            <size>
+                              <width>0</width>
+                              <height>160</height>
+                            </size>
+                          </property>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+        </item>
+      </layout>
+    </widget>
+    <widget class="QStatusBar" name="statusbar" />
+  </widget>
+  <resources />
+  <connections />
+</ui>

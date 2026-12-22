@@ -1,0 +1,15 @@
+RAYAN AUTO SERVICE - PROJE DOSYALARI
+
+main.py              Uygulamanın ana akışı ve ekran davranışları
+main.ui              Ana pencere ve sayfaların Qt Designer tasarımı
+login.ui             Giriş penceresinin Qt Designer tasarımı
+style.qss            Renkler, yazı tipleri ve arayüz stilleri
+database.py          MongoDB bağlantısı ve veri işlemleri
+auth.py              Kullanıcı girişi doğrulaması
+classes/models.py    Müşteri, araç ve bakım işlem sınıfları
+excel_tools.py       Excel içe/dışa aktarma işlemleri
+print_tools.py       Tablo yazdırma işlemleri
+assets/              Şirket logosu ve atölye görseli
+data_exports/        Excel şablonu ve dışa aktarılan dosyalar
+requirements.txt     Gerekli Python paketleri
+README.md            Kurulum ve kullanım bilgileri
