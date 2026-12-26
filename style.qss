@@ -208,3 +208,8 @@ QScrollBar::handle:vertical { background: #4a505c; border-radius: 4px; min-heigh
 QScrollBar:horizontal { background: #11151d; height: 10px; margin: 2px; }
 QScrollBar::handle:horizontal { background: #4a505c; border-radius: 4px; min-width: 25px; }
 QToolTip { background: #252a33; color: #ffffff; border: 1px solid #c99a50; padding: 5px; }
+QFrame#maintenanceForm > QLabel#lblMaintenanceForm {
+    color: #edc77f;
+    font-size: 13pt;
+    font-weight: 800;
+}

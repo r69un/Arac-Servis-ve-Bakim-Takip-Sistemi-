@@ -1,181 +1,195 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
-  <class>LoginDialog</class>
-  <widget class="QDialog" name="LoginDialog">
-    <property name="windowTitle">
-      <string>RAYAN | Güvenli Giriş</string>
-    </property>
-    <property name="minimumSize">
-      <size>
-        <width>560</width>
-        <height>640</height>
-      </size>
-    </property>
-    <property name="maximumSize">
-      <size>
-        <width>560</width>
-        <height>640</height>
-      </size>
-    </property>
-    <property name="geometry">
-      <rect>
-        <x>0</x>
-        <y>0</y>
-        <width>560</width>
-        <height>640</height>
-      </rect>
-    </property>
-    <layout class="QVBoxLayout" name="loginLayout">
-      <property name="leftMargin">
-        <number>44</number>
-      </property>
-      <property name="topMargin">
-        <number>24</number>
-      </property>
-      <property name="rightMargin">
-        <number>44</number>
-      </property>
-      <property name="bottomMargin">
-        <number>24</number>
-      </property>
-      <property name="spacing">
-        <number>9</number>
-      </property>
-      <item>
-        <widget class="QLabel" name="lblLoginBrand">
-          <property name="text">
-            <string>RAYAN</string>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QLabel" name="lblLoginSub">
-          <property name="text">
-            <string>AUTO SERVICE  •  SERVICE MANAGEMENT</string>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QLabel" name="lblLoginTitle">
-          <property name="text">
-            <string>Sisteme Giriş</string>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QLabel" name="lblLoginIntro">
-          <property name="text">
-            <string>Servis yönetim paneline erişmek için bilgilerinizi giriniz.</string>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QWidget" name="txtUsernameRow">
-          <layout class="QVBoxLayout" name="txtUsernameRowLayout">
-            <property name="leftMargin">
-              <number>0</number>
-            </property>
-            <property name="topMargin">
-              <number>0</number>
-            </property>
-            <property name="rightMargin">
-              <number>0</number>
-            </property>
-            <property name="bottomMargin">
-              <number>0</number>
-            </property>
-            <property name="spacing">
-              <number>4</number>
-            </property>
-            <item>
-              <widget class="QLabel" name="txtUsernameLabel">
-                <property name="text">
-                  <string>Kullanıcı Adı</string>
-                </property>
-              </widget>
-            </item>
-            <item>
-              <widget class="QLineEdit" name="txtUsername">
-                <property name="placeholderText">
-                  <string>Kullanıcı adınızı giriniz</string>
-                </property>
-                <property name="minimumSize">
-                  <size>
-                    <width>0</width>
-                    <height>38</height>
-                  </size>
-                </property>
-              </widget>
-            </item>
-          </layout>
-        </widget>
-      </item>
-      <item>
-        <widget class="QWidget" name="txtPasswordRow">
-          <layout class="QVBoxLayout" name="txtPasswordRowLayout">
-            <property name="leftMargin">
-              <number>0</number>
-            </property>
-            <property name="topMargin">
-              <number>0</number>
-            </property>
-            <property name="rightMargin">
-              <number>0</number>
-            </property>
-            <property name="bottomMargin">
-              <number>0</number>
-            </property>
-            <property name="spacing">
-              <number>4</number>
-            </property>
-            <item>
-              <widget class="QLabel" name="txtPasswordLabel">
-                <property name="text">
-                  <string>Şifre</string>
-                </property>
-              </widget>
-            </item>
-            <item>
-              <widget class="QLineEdit" name="txtPassword">
-                <property name="placeholderText">
-                  <string>Şifrenizi giriniz</string>
-                </property>
-                <property name="minimumSize">
-                  <size>
-                    <width>0</width>
-                    <height>38</height>
-                  </size>
-                </property>
-                <property name="echoMode">
-                  <enum>QLineEdit::Password</enum>
-                </property>
-              </widget>
-            </item>
-          </layout>
-        </widget>
-      </item>
-      <item>
-        <widget class="QPushButton" name="btnLogin">
-          <property name="text">
-            <string>Giriş Yap</string>
-          </property>
-          <property name="minimumSize">
-            <size>
-              <width>0</width>
-              <height>42</height>
-            </size>
-          </property>
-        </widget>
-      </item>
-      <item>
-        <widget class="QLabel" name="lblLoginFooter">
-          <property name="text">
-            <string>RAYAN AUTO SERVICE  |  Güvenli Yönetim Sistemi</string>
-          </property>
-        </widget>
-      </item>
+ <class>LoginDialog</class>
+ <widget class="QDialog" name="LoginDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>560</width>
+    <height>640</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>560</width>
+    <height>640</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>560</width>
+    <height>640</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>RAYAN | Güvenli Giriş</string>
+  </property>
+  <layout class="QVBoxLayout" name="loginLayout">
+   <property name="spacing">
+    <number>9</number>
+   </property>
+   <property name="leftMargin">
+    <number>44</number>
+   </property>
+   <property name="topMargin">
+    <number>24</number>
+   </property>
+   <property name="rightMargin">
+    <number>44</number>
+   </property>
+   <property name="bottomMargin">
+    <number>24</number>
+   </property>
+   <item>
+    <widget class="QLabel" name="lblLoginBrand">
+     <property name="text">
+      <string>RAYAN</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblLoginSub">
+     <property name="text">
+      <string>AUTO SERVICE  •  SERVICE MANAGEMENT</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblLoginTitle">
+     <property name="text">
+      <string>Sisteme Giriş</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblLoginIntro">
+     <property name="text">
+      <string>Servis yönetim paneline erişmek için bilgilerinizi giriniz.</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="txtUsernameRowLayout">
+     <property name="spacing">
+      <number>4</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="txtUsernameLabel">
+       <property name="text">
+        <string>Kullanıcı Adı</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="txtUsername">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>38</height>
+        </size>
+       </property>
+       <property name="placeholderText">
+        <string>Kullanıcı adınızı giriniz</string>
+       </property>
+      </widget>
+     </item>
     </layout>
-  </widget>
-  <resources />
-  <connections />
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="txtPasswordRowLayout">
+     <property name="spacing">
+      <number>4</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="txtPasswordLabel">
+       <property name="text">
+        <string>Şifre</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="txtPassword">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>38</height>
+        </size>
+       </property>
+       <property name="echoMode">
+        <enum>QLineEdit::Password</enum>
+       </property>
+       <property name="placeholderText">
+        <string>Şifrenizi giriniz</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QPushButton" name="btnLogin">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>42</height>
+      </size>
+     </property>
+     <property name="text">
+      <string>Giriş Yap</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblLoginFooter">
+     <property name="text">
+      <string>RAYAN AUTO SERVICE  |  Güvenli Yönetim Sistemi</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
 </ui>

@@ -15,12 +15,12 @@ if _qwindows_dosyasi:
     os.environ["QT_QPA_PLATFORM_PLUGIN_PATH"] = str(_qt_platform_klasoru)
     os.environ["QT_PLUGIN_PATH"] = str(_qt_platform_klasoru.parent)
 
-from PyQt5.QtCore import Qt, QDate
+from PyQt5.QtCore import Qt, QDate,QTimer
 from PyQt5.QtGui import QPixmap
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QDialog, QMessageBox, QFileDialog,
     QTableWidgetItem, QLabel, QFrame, QGridLayout, QSizePolicy,
-    QHBoxLayout, QVBoxLayout, QCheckBox, QLineEdit, QHeaderView, QPushButton,QWidget
+    QHBoxLayout, QVBoxLayout, QCheckBox, QLineEdit, QHeaderView,QAction, QPushButton,QWidget
 )
 from PyQt5.uic import loadUi
 from pymongo.errors import PyMongoError, DuplicateKeyError
@@ -43,7 +43,7 @@ class GirisPenceresi(QDialog):
         self._parola_gorunurlugu_ekle()
         self.btnLogin.clicked.connect(self.giris_yap)
         self.txtPassword.returnPressed.connect(self.giris_yap)
-
+        self._giris_arayuzu_parlat()
     # Giriş ekranında yeni marka logosunu dengeli boyutta gösterir.
     def _logo_ekle(self):
         logo_yolu = BASE / "assets" / "rayan_brand.png"
@@ -61,23 +61,133 @@ class GirisPenceresi(QDialog):
 
     # Kullanıcının yazdığı parolayı isteğe bağlı olarak görünür yapar.
     def _parola_gorunurlugu_ekle(self):
-        self.chkShowPassword = QCheckBox("Şifreyi göster", self.txtPasswordRow)
-        self.chkShowPassword.setObjectName("chkShowPassword")
-        self.txtPasswordRow.layout().addWidget(self.chkShowPassword, 0, Qt.AlignRight)
-        self.chkShowPassword.toggled.connect(
-            lambda gorunur: self.txtPassword.setEchoMode(
-                QLineEdit.Normal if gorunur else QLineEdit.Password
-            )
+        from PyQt5.QtGui import QPainter, QPen, QColor, QIcon, QPixmap
+        from PyQt5.QtWidgets import QToolButton
+
+        def _eye_icon(open_eye: bool) -> QIcon:
+            pm = QPixmap(20, 20)
+            pm.fill(Qt.transparent)
+            p = QPainter(pm)
+            p.setRenderHint(QPainter.Antialiasing)
+            pen = QPen(QColor("#E5C99B"), 1.8)
+            p.setPen(pen)
+            p.drawEllipse(2, 5, 16, 10)
+            if open_eye:
+                p.setBrush(QColor("#E5C99B"))
+                p.drawEllipse(8, 8, 4, 4)
+            else:
+                p.drawLine(3, 17, 17, 3)
+            p.end()
+            return QIcon(pm)
+
+        self.btnTogglePassword = QToolButton(self.txtPassword)
+        self.btnTogglePassword.setIcon(_eye_icon(False))
+        self.btnTogglePassword.setCheckable(True)
+        self.btnTogglePassword.setCursor(Qt.PointingHandCursor)
+        self.btnTogglePassword.setToolTip("Şifreyi göster")
+        self.btnTogglePassword.setStyleSheet(
+            "QToolButton { border: none; background: transparent; padding: 0px; }"
         )
+        self.btnTogglePassword.resize(24, 24)
+
+        def _pos_btn():
+            r = self.txtPassword.rect()
+            self.btnTogglePassword.move(r.width() - 28, (r.height() - 24) // 2)
+
+        _pos_btn()
+        orig_resize = self.txtPassword.resizeEvent
+
+        def _on_resize(event):
+            if orig_resize:
+                orig_resize(event)
+            _pos_btn()
+
+        self.txtPassword.resizeEvent = _on_resize
+
+        margins = self.txtPassword.textMargins()
+        self.txtPassword.setTextMargins(margins.left(), margins.top(), 32, margins.bottom())
+
+        def _toggle(checked: bool):
+            self.txtPassword.setEchoMode(
+                QLineEdit.Normal if checked else QLineEdit.Password
+            )
+            self.btnTogglePassword.setIcon(_eye_icon(checked))
+            self.btnTogglePassword.setToolTip("Şifreyi gizle" if checked else "Şifreyi göster")
+
+        self.btnTogglePassword.toggled.connect(_toggle)
+
+    def _giris_arayuzu_parlat(self):
+        self.setWindowFlags(self.windowFlags() & ~Qt.WindowContextHelpButtonHint)
+
+        self.setStyleSheet(
+            self.styleSheet()
+            + """
+            QLineEdit {
+                background-color: rgba(20, 25, 35, 0.88);
+                border: 1px solid rgba(229, 201, 155, 0.28);
+                border-radius: 10px;
+                padding: 9px 12px;
+                color: #F4EFE6;
+                selection-background-color: #E5C99B;
+                selection-color: #141923;
+            }
+            QLineEdit:focus {
+                border: 1.5px solid #E5C99B;
+                background-color: rgba(26, 32, 45, 0.96);
+            }
+            QPushButton {
+                border-radius: 10px;
+                padding: 10px 16px;
+                font-weight: 600;
+            }
+            QPushButton:hover {
+                border: 1px solid #E5C99B;
+            }
+            QPushButton:pressed {
+                padding-top: 11px;
+                padding-bottom: 9px;
+            }
+            """
+        )
+
+        if hasattr(self, "txtUsername") and self.txtUsername is not None:
+            self.txtUsername.returnPressed.connect(
+                lambda: self.txtPassword.setFocus() if hasattr(self, "txtPassword") else None
+            )
+            self.txtUsername.setFocus()
+
+        if hasattr(self, "txtPassword") and self.txtPassword is not None:
+            self.txtPassword.returnPressed.connect(self.giris_yap)
+
+        layout = self.layout()
+        if layout is not None and not hasattr(self, "lblLoginError"):
+            self.lblLoginError = QLabel("", self)
+            self.lblLoginError.setObjectName("lblLoginError")
+            self.lblLoginError.setAlignment(Qt.AlignCenter)
+            self.lblLoginError.setStyleSheet(
+                "color: #F28B82; font-size: 12px; font-weight: 500; background: transparent;"
+            )
+            self.lblLoginError.hide()
+            layout.addWidget(self.lblLoginError)
+            if hasattr(self, "lblLoginError"):
+                if hasattr(self, "txtUsername") and self.txtUsername is not None:
+                    self.txtUsername.textChanged.connect(lambda _t: self.lblLoginError.hide())
+                if hasattr(self, "txtPassword") and self.txtPassword is not None:
+                    self.txtPassword.textChanged.connect(lambda _t: self.lblLoginError.hide())
 
     def giris_yap(self):
         if giris_dogrula(self.txtUsername.text(), self.txtPassword.text()):
+            if hasattr(self, "lblLoginError"):
+                self.lblLoginError.hide()
             self.accept()
         else:
-            QMessageBox.warning(self, "Giriş Başarısız", "Kullanıcı adı veya şifre hatalı.")
             self.txtPassword.clear()
             self.txtPassword.setFocus()
-
+            if hasattr(self, "lblLoginError"):
+                self.lblLoginError.setText("Kullanıcı adı veya şifre hatalı.")
+                self.lblLoginError.show()
+            else:
+                QMessageBox.warning(self, "Giriş Başarısız", "Kullanıcı adı veya şifre hatalı.")
 
 # Ana pencere, ekran geçişlerini ve kullanıcı işlemlerini yönetir.
 class AnaPencere(QMainWindow):
@@ -104,6 +214,31 @@ class AnaPencere(QMainWindow):
         self.sayfa_goster(0, "Genel Bakış")
         self.verileri_yenile()
 
+    def _tablolari_hizala(self):
+        tablolar = [
+            self.tblUpcoming,
+            self.tblRecent,
+            self.tblCustomers,
+            self.tblVehicles,
+            self.tblMaintenance,
+            self.tblReports,
+        ]
+        for tablo in tablolar:
+            header = tablo.horizontalHeader()
+            header.setStretchLastSection(False)
+            header.setMinimumSectionSize(90)
+            for i in range(tablo.columnCount()):
+                baslik_item = tablo.horizontalHeaderItem(i)
+                baslik = baslik_item.text() if baslik_item else ""
+                if baslik in ("Adres", "İşlem"):
+                    header.setSectionResizeMode(i, QHeaderView.Stretch)
+                elif baslik in ("Plaka", "Tarih", "Yıl", "Ücret", "Toplam Ücret", "Durum", "Sonraki Bakım"):
+                    header.setSectionResizeMode(i, QHeaderView.ResizeToContents)
+                else:
+                    header.setSectionResizeMode(i, QHeaderView.Interactive)
+                    if tablo.columnWidth(i) < 130:
+                        tablo.setColumnWidth(i, 145)
+
     # Tabloların sütunlarını, görünümünü ve seçim davranışını ayarlar.
     def _tablolar_kur(self):
         ayarlar = {
@@ -114,14 +249,30 @@ class AnaPencere(QMainWindow):
             self.tblMaintenance: ["Plaka", "Müşteri", "Tarih", "İşlem", "Ücret", "Durum", "Sonraki Bakım"],
             self.tblReports: ["Plaka", "Müşteri", "Tarih", "İşlem", "Toplam Ücret", "Durum"],
         }
+
         for tablo, basliklar in ayarlar.items():
             tablo.setColumnCount(len(basliklar))
             tablo.setHorizontalHeaderLabels(basliklar)
             tablo.setSelectionBehavior(tablo.SelectRows)
             tablo.setSelectionMode(tablo.SingleSelection)
             tablo.setEditTriggers(tablo.NoEditTriggers)
-            tablo.horizontalHeader().setStretchLastSection(True)
+            tablo.setAlternatingRowColors(True)
+            tablo.verticalHeader().setVisible(False)
 
+            header = tablo.horizontalHeader()
+            header.setStretchLastSection(False)
+            header.setMinimumSectionSize(95)
+            header.setDefaultAlignment(Qt.AlignLeft | Qt.AlignVCenter)
+
+            for i, baslik in enumerate(basliklar):
+                if baslik in ("Adres", "İşlem"):
+                    header.setSectionResizeMode(i, QHeaderView.Stretch)
+                elif baslik in ("Plaka", "Tarih", "Yıl", "Ücret", "Toplam Ücret", "Durum"):
+                    header.setSectionResizeMode(i, QHeaderView.ResizeToContents)
+                else:
+                    header.setSectionResizeMode(i, QHeaderView.Interactive)
+                    tablo.setColumnWidth(i, 150)
+                    
     # Açılır listelerin başlangıç seçeneklerini hazırlar.
     def _combo_kur(self):
         self.cmbMaintenanceStatus.addItems(["Devam Ediyor", "Tamamlandı", "Beklemede"])
@@ -134,7 +285,7 @@ class AnaPencere(QMainWindow):
         self.btnVehicles.clicked.connect(lambda: self.sayfa_goster(2, "Araç Yönetimi"))
         self.btnMaintenance.clicked.connect(lambda: self.sayfa_goster(3, "Servis ve Bakım"))
         self.btnReports.clicked.connect(lambda: self.sayfa_goster(4, "Raporlama ve İstatistik"))
-        self.btnLogout.clicked.connect(self.close)
+        self.btnLogout.clicked.connect(self.oturumu_kapat)
 
         self.btnCustomerSearch.clicked.connect(self.musterileri_yukle)
         self.txtCustomerSearch.returnPressed.connect(self.musterileri_yukle)
@@ -170,6 +321,32 @@ class AnaPencere(QMainWindow):
         self.btnRefreshReport.clicked.connect(self.raporu_yenile)
         self.btnExportReport.clicked.connect(lambda: self.excel_disa_aktar(self.tblReports, "servis_raporu.xlsx"))
         self.btnPrintReport.clicked.connect(lambda: self.yazdir(self.tblReports, "Servis Raporu"))
+
+    def oturumu_kapat(self):
+        app = QApplication.instance()
+        prev_quit_policy = None
+        if app is not None:
+            prev_quit_policy = app.quitOnLastWindowClosed()
+            app.setQuitOnLastWindowClosed(False)
+
+        self.hide()
+        try:
+            giris = GirisPenceresi(None)
+            accepted = giris.exec_() == QDialog.Accepted
+            giris.deleteLater()
+        finally:
+            if app is not None and prev_quit_policy is not None:
+                app.setQuitOnLastWindowClosed(prev_quit_policy)
+
+        if accepted:
+            self.show()
+            self.raise_()
+            self.activateWindow()
+        else:
+            if app is not None:
+                app.quit()
+            else:
+                self.close()
 
     # Ana menüde seçilen ekranı gösterir.
     def sayfa_goster(self, index, baslik):
@@ -219,7 +396,7 @@ class AnaPencere(QMainWindow):
             tablo.verticalHeader().setDefaultSectionSize(34)
             tablo.verticalHeader().setVisible(False)
             tablo.horizontalHeader().setMinimumSectionSize(82)
-            tablo.horizontalHeader().setStretchLastSection(True)
+            tablo.horizontalHeader().setStretchLastSection(False)
 
         for tablo in [self.tblUpcoming, self.tblRecent]:
             tablo.setMinimumHeight(155)
@@ -284,8 +461,8 @@ class AnaPencere(QMainWindow):
         ana_duzen.removeWidget(self.lblHero)
         hero_kart = QFrame(self.pageDashboard)
         hero_kart.setObjectName("heroContainer")
-        hero_kart.setMinimumHeight(148)
-        hero_kart.setMaximumHeight(158)
+        hero_kart.setMinimumHeight(165)
+        hero_kart.setMaximumHeight(185)
 
         hero_duzen = QHBoxLayout(hero_kart)
         hero_duzen.setContentsMargins(22, 12, 14, 12)
@@ -304,17 +481,23 @@ class AnaPencere(QMainWindow):
         metin_duzen.addWidget(aciklama)
         metin_duzen.addStretch(1)
 
+        metin_karti = QWidget(hero_kart)
+        metin_karti.setLayout(metin_duzen)
+        metin_karti.setMinimumWidth(260)
+        metin_karti.setMaximumWidth(400)
+        metin_karti.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Expanding)
+
         self.lblHero.setParent(hero_kart)
         self.lblHero.setObjectName("lblHeroImage")
         self.lblHero.setText("")
         self.lblHero.setScaledContents(False)
         self.lblHero.setAlignment(Qt.AlignCenter)
-        self.lblHero.setMinimumSize(330, 124)
-        self.lblHero.setMaximumSize(390, 132)
-        self.lblHero.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        self.lblHero.setMinimumSize(420, 140)
+        self.lblHero.setMaximumHeight(160)
+        self.lblHero.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
 
-        hero_duzen.addLayout(metin_duzen, 1)
-        hero_duzen.addWidget(self.lblHero, 0, Qt.AlignVCenter)
+        hero_duzen.addWidget(metin_karti, 0)
+        hero_duzen.addWidget(self.lblHero, 1)
         ana_duzen.insertWidget(1, hero_kart)
 
         # İki bilgi tablosunu aynı satıra alarak yaklaşan bakım uyarılarını görünür tutar.
@@ -343,10 +526,17 @@ class AnaPencere(QMainWindow):
             liste_duzeni.addWidget(panel, 1)
 
         ana_duzen.addWidget(liste_karti, 1)
+        liste_karti.setMinimumHeight(210)
+        liste_karti.setMaximumHeight(260)
+        for tablo in (self.tblUpcoming, self.tblRecent):
+            tablo.setMinimumHeight(155)
+            tablo.setMaximumHeight(205)
+
         ana_duzen.setStretch(0, 0)
         ana_duzen.setStretch(1, 0)
         ana_duzen.setStretch(2, 0)
-        ana_duzen.setStretch(3, 1)
+        ana_duzen.setStretch(3, 0)
+        ana_duzen.addStretch(1)
 
         self.dashboardCards.setMinimumHeight(82)
         self.dashboardCards.setMaximumHeight(96)
@@ -356,6 +546,8 @@ class AnaPencere(QMainWindow):
         ]:
             kart.setMinimumHeight(80)
             kart.setMaximumHeight(94)
+
+        QTimer.singleShot(0, self._hero_gorseli_yukle)
 
     # Araç fotoğrafını kırpmadan, oranını koruyarak görsel alana yerleştirir.
     def _hero_gorseli_yukle(self):
@@ -443,13 +635,23 @@ class AnaPencere(QMainWindow):
 
         self.maintenanceForm.setMinimumWidth(350)
         self.maintenanceForm.setMaximumWidth(420)
-        self.maintenanceForm.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Expanding)
+        self.maintenanceForm.setMinimumWidth(350)
+        self.maintenanceForm.setMaximumWidth(420)
+        self.maintenanceForm.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Preferred)
         self.maintenanceTableBox.setMinimumWidth(390)
         self.maintenanceTableBox.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         govde_duzeni = self.maintenanceBody.layout()
+        govde_duzeni.setContentsMargins(0, 0, 0, 0)
         govde_duzeni.setSpacing(12)
         govde_duzeni.setStretch(0, 4)
         govde_duzeni.setStretch(1, 7)
+        self.lblMaintenanceForm.setMaximumHeight(138)
+        self.lblMaintenanceForm.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        for attr in ("tblMaintenance", "tblServiceHistory", "tblMaintenanceRecords"):
+            tablo = getattr(self, attr, None)
+            if tablo is not None:
+                tablo.verticalHeader().setDefaultSectionSize(32)
+                tablo.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
 
     # Rapor sayfasındaki grafik alanını hazırlar.
     def _grafik_kur(self):
@@ -465,6 +667,7 @@ class AnaPencere(QMainWindow):
         self.arac_combo_yenile()
         self.bakimlari_yukle()
         self.dashboard_yenile()
+        self._tablolari_hizala()
 
     # QTableWidget içine kayıtları ve gizli kimlikleri yerleştirir.
     def tablo_doldur(self, tablo, kayitlar, degerler, tarih_sutunlari=None):
@@ -482,7 +685,7 @@ class AnaPencere(QMainWindow):
                 if sutun_no == 0:
                     oge.setData(Qt.UserRole, str(kayit.get("_id", "")))
                 tablo.setItem(satir_no, sutun_no, oge)
-        tablo.resizeColumnsToContents()
+
 
     # Müşteri kayıtlarını arama ölçütüne göre listeler.
     def musterileri_yukle(self):
@@ -495,7 +698,7 @@ class AnaPencere(QMainWindow):
                     oge = QTableWidgetItem(str(kayit.get(alan, "")))
                     if c == 0: oge.setData(Qt.UserRole, str(kayit["_id"]))
                     self.tblCustomers.setItem(s, c, oge)
-            self.tblCustomers.resizeColumnsToContents()
+
         except PyMongoError as hata:
             self.hata_goster("Müşteri kayıtları alınamadı", hata)
 
@@ -635,7 +838,14 @@ class AnaPencere(QMainWindow):
                     oge=QTableWidgetItem(str(k.get(alan,"")))
                     if c==0: oge.setData(Qt.UserRole,str(k["_id"]))
                     self.tblVehicles.setItem(s,c,oge)
-            self.tblVehicles.resizeColumnsToContents()
+                    self._tablolari_hizala()
+                    h = self.tblVehicles.horizontalHeader()
+                    h.setStretchLastSection(False)
+                    for c in range(self.tblVehicles.columnCount()):
+                        h.setSectionResizeMode(c, QHeaderView.Interactive if c != 4 else QHeaderView.Stretch)
+                    widths = [110, 130, 150, 80]
+                    for c, w in enumerate(widths):
+                        self.tblVehicles.setColumnWidth(c, w)
         except PyMongoError as hata: self.hata_goster("Araç kayıtları alınamadı", hata)
 
     def arac_sec(self, satir, sutun):
@@ -714,7 +924,7 @@ class AnaPencere(QMainWindow):
                     oge=QTableWidgetItem(str(val))
                     if c==0: oge.setData(Qt.UserRole,str(k["_id"]))
                     self.tblMaintenance.setItem(s,c,oge)
-            self.tblMaintenance.resizeColumnsToContents()
+
         except PyMongoError as hata: self.hata_goster("Servis kayıtları alınamadı",hata)
 
     def bakim_sec(self,satir,sutun):
@@ -750,13 +960,13 @@ class AnaPencere(QMainWindow):
                 self.tblUpcoming.insertRow(s)
                 vals=[k.get("plaka",""),k.get("musteri_adi",""),self.tarih_yaz(k.get("sonraki_bakim")),k.get("islem_detayi","")]
                 for c,val in enumerate(vals): self.tblUpcoming.setItem(s,c,QTableWidgetItem(str(val)))
-            self.tblUpcoming.resizeColumnsToContents()
+
             son=self.db.son_bakimlar(8); self.tblRecent.setRowCount(0)
             for s,k in enumerate(son):
                 self.tblRecent.insertRow(s)
                 vals=[k.get("plaka",""),k.get("musteri_adi",""),self.tarih_yaz(k.get("tarih")),k.get("islem_detayi",""),f"{float(k.get('toplam_ucret',0) or 0):,.2f} ₺",k.get("durum","")]
                 for c,val in enumerate(vals): self.tblRecent.setItem(s,c,QTableWidgetItem(str(val)))
-            self.tblRecent.resizeColumnsToContents()
+
         except PyMongoError as hata: self.hata_goster("Ana sayfa verileri alınamadı",hata)
 
     # Tarih aralığı ve durum filtresine göre rapor hazırlar.
@@ -776,19 +986,66 @@ class AnaPencere(QMainWindow):
                 if tarih:
                     anahtar=tarih.strftime("%Y-%m")
                     aylik[anahtar]=aylik.get(anahtar,0)+float(k.get("toplam_ucret",0) or 0)
-            self.tblReports.resizeColumnsToContents()
+
             toplam=sum(float(k.get("toplam_ucret",0) or 0) for k in kayitlar)
             self.lblReportCount.setText(f"İşlem Sayısı: {len(kayitlar)}")
             self.lblReportRevenue.setText(f"Toplam Gelir: {toplam:,.2f} ₺")
             ortalama=toplam/len(kayitlar) if kayitlar else 0
             self.lblReportAverage.setText(f"İşlem Ortalaması: {ortalama:,.2f} ₺")
-            self.figure.clear(); ax=self.figure.add_subplot(111)
+            self.figure.clear()
+            self.figure.patch.set_facecolor("#ffffff")
+            ax = self.figure.add_subplot(111)
+            ax.set_facecolor("#ffffff")
+
             if aylik:
-                anahtarlar=sorted(aylik); ax.bar(anahtarlar,[aylik[x] for x in anahtarlar],color="#d6a45e")
-                ax.set_title("Aylık Servis Geliri"); ax.set_ylabel("Gelir (₺)"); ax.tick_params(axis="x",rotation=25)
-            else:
-                ax.text(0.5,0.5,"Seçilen tarih aralığında kayıt bulunamadı.",ha="center",va="center"); ax.set_axis_off()
+                anahtarlar = sorted(aylik)
+                degerler = [aylik[x] for x in anahtarlar]
+                x = list(range(len(anahtarlar)))
+                bar_width = 0.22 if len(anahtarlar) == 1 else (0.30 if len(anahtarlar) <= 3 else 0.48)
+
+                bars = ax.bar(
+                    x,
+                    degerler,
+                    width=bar_width,
+                    color="#e9c27d",
+                    edgecolor="#d4a857",
+                    linewidth=1.0,
+                    zorder=3,
+                )
+                ax.set_xticks(x)
+                ax.set_xticklabels(anahtarlar, color="#1f2937", fontsize=9, fontweight="bold")
+                ax.set_xlim(-0.8, len(anahtarlar) - 0.2)
+                ax.set_ylim(0, max(degerler) * 1.18)
+                ax.grid(axis="y", linestyle="--", alpha=0.35, color="#cbd5e1", zorder=0)
+
+                for bar, val in zip(bars, degerler):
+                    ax.text(
+                        bar.get_x() + bar.get_width() / 2,
+                        val + max(degerler) * 0.02,
+                        f"{val:,.0f}",
+                        ha="center",
+                        va="bottom",
+                        fontsize=8,
+                        fontweight="bold",
+                        color="#111827",
+                    )
+
+            ax.set_title("Aylık Servis Geliri", color="#111827", fontsize=11, fontweight="bold", pad=10)
+            ax.set_ylabel("Gelir (₺)", color="#111827", fontsize=9, fontweight="bold")
+            ax.tick_params(axis="y", colors="#334155", labelsize=8)
+            ax.spines["top"].set_visible(False)
+            ax.spines["right"].set_visible(False)
+            ax.spines["left"].set_color("#cbd5e1")
+            ax.spines["bottom"].set_color("#cbd5e1")
+            self.figure.subplots_adjust(left=0.14, right=0.96, top=0.82, bottom=0.20)
             self.canvas.draw()
+            self._tablolari_hizala()
+            header = self.tblReports.horizontalHeader()
+            header.setStretchLastSection(False)
+            for c in range(self.tblReports.columnCount()):
+                header.setSectionResizeMode(c, QHeaderView.ResizeToContents)
+            if self.tblReports.columnCount() > 3:
+                header.setSectionResizeMode(3, QHeaderView.Stretch)  # İşlem
         except PyMongoError as hata: self.hata_goster("Rapor oluşturulamadı",hata)
 
     # Seçilen tabloyu Excel dosyası olarak dışa aktarır.
