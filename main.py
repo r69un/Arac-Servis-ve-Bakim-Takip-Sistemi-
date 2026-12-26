@@ -2,7 +2,7 @@ import os
 import sys
 from pathlib import Path
 from datetime import datetime, date
-
+import pandas as pd
 import PyQt5
 
 BASE = Path(__file__).resolve().parent
@@ -30,7 +30,12 @@ from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from auth import giris_dogrula
 from database import VeritabaniYoneticisi
 from classes.models import Musteri, Arac, BakimIslemi
-from excel_tools import excelden_musteri_oku, tabloyu_excel_kaydet
+from excel_tools import (
+    excelden_musteri_oku,
+    excelden_arac_oku,
+    excelden_bakim_oku,
+    tabloyu_excel_kaydet,
+)
 from print_tools import tablo_yazdir
 
 
@@ -293,7 +298,7 @@ class AnaPencere(QMainWindow):
         self.btnUpdateCustomer.clicked.connect(self.musteri_guncelle)
         self.btnDeleteCustomer.clicked.connect(self.musteri_sil)
         self.btnClearCustomer.clicked.connect(self.musteri_form_temizle)
-        self.btnImportCustomers.clicked.connect(self.excelden_musteri_aktar)
+        self.btnImportCustomers.clicked.connect(self.tum_excel_aktar)
         self.btnExportCustomers.clicked.connect(lambda: self.excel_disa_aktar(self.tblCustomers, "musteriler.xlsx"))
         self.btnPrintCustomers.clicked.connect(lambda: self.yazdir(self.tblCustomers, "Müşteri Listesi"))
         self.tblCustomers.cellClicked.connect(self.musteri_sec)
@@ -720,6 +725,84 @@ class AnaPencere(QMainWindow):
         except PyMongoError as hata:
             self.hata_goster("Müşteri kaydedilemedi", hata)
 
+    def excel_arac_aktar(self):
+        dosya_yolu, _ = QFileDialog.getOpenFileName(
+            self,
+            "Araç Excel Dosyası Seç",
+            "",
+            "Excel Dosyaları (*.xlsx *.xls)",
+        )
+        if not dosya_yolu:
+            return
+        try:
+            kayitlar = excelden_arac_oku(dosya_yolu, sheet_adi="Araclar")
+            eklenen, atlanan = self.db.excel_arac_aktar(kayitlar)
+            self.verileri_yenile()
+            QMessageBox.information(
+                self,
+                "Başarılı",
+                f"Araç aktarımı tamamlandı. Eklenen: {eklenen}, Atlanan: {atlanan}",
+            )
+        except Exception as hata:
+            self.hata_goster("Araç Aktarım Hatası", hata)
+
+    def excel_bakim_aktar(self):
+        dosya_yolu, _ = QFileDialog.getOpenFileName(
+            self,
+            "Bakım Excel Dosyası Seç",
+            "",
+            "Excel Dosyaları (*.xlsx *.xls)",
+        )
+        if not dosya_yolu:
+            return
+        try:
+            kayitlar = excelden_bakim_oku(dosya_yolu, sheet_adi="Bakim Kayitlari")
+            eklenen, atlanan = self.db.excel_bakim_aktar(kayitlar)
+            self.verileri_yenile()
+            QMessageBox.information(
+                self,
+                "Başarılı",
+                f"Bakım aktarımı tamamlandı. Eklenen: {eklenen}, Atlanan: {atlanan}",
+            )
+        except Exception as hata:
+            self.hata_goster("Bakım Aktarım Hatası", hata)
+
+    def tum_excel_aktar(self):
+        dosya_yolu, _ = QFileDialog.getOpenFileName(
+            self,
+            "Excel Dosyası Seç",
+            "",
+            "Excel Dosyaları (*.xlsx *.xls)",
+        )
+        if not dosya_yolu:
+            return
+
+        try:
+            sayfalar = pd.ExcelFile(dosya_yolu).sheet_names
+            ozet = []
+
+            if "Musteriler" in sayfalar:
+                musteriler = excelden_musteri_oku(dosya_yolu)
+                m_ek, m_at = self.db.excel_musteri_aktar(musteriler)
+                ozet.append(f"Müşteri: +{m_ek} / atlanan {m_at}")
+
+            if "Araclar" in sayfalar:
+                araclar = excelden_arac_oku(dosya_yolu, sheet_adi="Araclar")
+                a_ek, a_at = self.db.excel_arac_aktar(araclar)
+                ozet.append(f"Araç: +{a_ek} / atlanan {a_at}")
+
+            if "Bakim Kayitlari" in sayfalar:
+                bakimlar = excelden_bakim_oku(dosya_yolu, sheet_adi="Bakim Kayitlari")
+                b_ek, b_at = self.db.excel_bakim_aktar(bakimlar)
+                ozet.append(f"Bakım: +{b_ek} / atlanan {b_at}")
+
+            if not ozet:
+                raise ValueError("Uygun sayfa bulunamadı (Musteriler, Araclar, Bakim Kayitlari).")
+
+            self.verileri_yenile()
+            QMessageBox.information(self, "Başarılı", "\n".join(ozet))
+        except Exception as hata:
+            self.hata_goster("Excel Aktarım Hatası", hata)
     # Seçili müşteri kaydını günceller.
     def musteri_guncelle(self):
         if not self.secili_musteri:

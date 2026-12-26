@@ -67,6 +67,85 @@ class VeritabaniYoneticisi:
                 atlanan += 1
         return eklenen, atlanan
 
+    def excel_arac_aktar(self, kayitlar):
+        eklenen = 0
+        atlanan = 0
+
+        for kayit in kayitlar:
+            plaka = str(kayit.get("plaka", "")).strip().upper()
+            if not plaka:
+                atlanan += 1
+                continue
+
+            sahip = str(kayit.get("arac_sahibi", "")).strip()
+            musteri = self.musteriler.find_one(
+                {"$or": [{"ad_soyad": sahip}, {"eposta": sahip}, {"telefon": sahip}]}
+            )
+
+            belge = {
+                "musteri_id": str(musteri["_id"]) if musteri else "",
+                "musteri_adi": musteri.get("ad_soyad", sahip) if musteri else sahip,
+                "plaka": plaka,
+                "marka": str(kayit.get("marka", "")).strip(),
+                "model": str(kayit.get("model", "")).strip(),
+                "sasi_no": str(kayit.get("sasi_numarasi", "")).strip().upper(),
+                "model_yili": kayit.get("model_yili"),
+            }
+
+            try:
+                sonuc = self.araclar.update_one(
+                    filter={"plaka": plaka},
+                    update={"$setOnInsert": belge},
+                    upsert=True,
+                )
+                if sonuc.upserted_id is not None:
+                    eklenen += 1
+                else:
+                    atlanan += 1
+            except DuplicateKeyError:
+                atlanan += 1
+
+        return eklenen, atlanan
+
+    def excel_bakim_aktar(self, kayitlar):
+        eklenen = 0
+        atlanan = 0
+
+        for kayit in kayitlar:
+            arac_ref = str(kayit.get("arac_veya_plaka", "")).strip().upper()
+            if not arac_ref:
+                atlanan += 1
+                continue
+
+            arac = self.araclar.find_one({"plaka": arac_ref}) or self.araclar.find_one(
+                {"plaka": {"$regex": arac_ref, "$options": "i"}}
+            )
+            if not arac:
+                atlanan += 1
+                continue
+
+            belge = {
+                "arac_id": str(arac["_id"]),
+                "plaka": arac.get("plaka", arac_ref),
+                "musteri_id": arac.get("musteri_id", ""),
+                "musteri_adi": arac.get("musteri_adi", ""),
+                "tarih": kayit.get("islem_tarihi", ""),
+                "sonraki_bakim_tarihi": kayit.get("sonraki_bakim_tarihi", ""),
+                "islem_aciklamasi": kayit.get("islem_aciklamasi", ""),
+                "degisen_parcalar": kayit.get("degisen_parcalar", ""),
+                "parca_ucreti": kayit.get("parca_ucreti", 0.0),
+                "iscilik_ucreti": kayit.get("iscilik_ucreti", 0.0),
+                "toplam_ucret": kayit.get("toplam_ucret", 0.0),
+                "durum": kayit.get("durum", "Tamamlandı"),
+            }
+
+            try:
+                self.bakim_kayitlari.insert_one(belge)
+                eklenen += 1
+            except DuplicateKeyError:
+                atlanan += 1
+
+        return eklenen, atlanan
     # Araç kayıtlarını müşteri bilgisiyle birlikte yönetir.
     def arac_listele(self, arama=""):
         sorgu = self._arama_deseni(arama, ["plaka", "marka", "model", "musteri_adi"])
